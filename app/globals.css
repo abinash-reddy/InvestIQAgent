@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+/* Orientation variants used by the shadcn/ui tabs and separator. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+/*
+ * InvestIQ AI design tokens.
+ * Deep navy and graphite surfaces, white type, one electric blue accent.
+ * Light mode is a cool paper with navy ink. Chart series colours come from a
+ * palette validated for colour-vision deficiency in both modes.
+ */
+:root {
+  --radius: 0.625rem;
+  --background: #f3f5f9;
+  --foreground: #0b1730;
+  --card: #ffffff;
+  --card-foreground: #0b1730;
+  --popover: #ffffff;
+  --popover-foreground: #0b1730;
+  --primary: #1f5ae0;
+  --primary-foreground: #ffffff;
+  --secondary: #e6ebf3;
+  --secondary-foreground: #0b1730;
+  --muted: #e9edf4;
+  --muted-foreground: #53627c;
+  --accent: #e3ecff;
+  --accent-foreground: #123a9c;
+  --destructive: #c8312b;
+  --border: #d8dfea;
+  --input: #c7d0de;
+  --ring: #1f5ae0;
+
+  --ink-strong: #06102a;
+  --hairline: rgb(11 23 48 / 0.09);
+  --glass: rgb(255 255 255 / 0.72);
+  --glow: rgb(31 90 224 / 0.12);
+  --positive: #0b7a3b;
+  --negative: #c8312b;
+  --caution: #9a6200;
+  --fact: #0f6b62;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --chart-grid: rgb(11 23 48 / 0.08);
+  --chart-axis: #53627c;
+}
+
+.dark {
+  --background: #070e1b;
+  --foreground: #eaf0f9;
+  --card: #0d1727;
+  --card-foreground: #eaf0f9;
+  --popover: #111d31;
+  --popover-foreground: #eaf0f9;
+  --primary: #2f6dff;
+  --primary-foreground: #ffffff;
+  --secondary: #17233a;
+  --secondary-foreground: #eaf0f9;
+  --muted: #131f33;
+  --muted-foreground: #93a4bf;
+  --accent: #14264a;
+  --accent-foreground: #a9c6ff;
+  --destructive: #f0645d;
+  --border: #1d2b44;
+  --input: #2a3a57;
+  --ring: #4c8dff;
+
+  --ink-strong: #ffffff;
+  --hairline: rgb(160 185 225 / 0.12);
+  --glass: rgb(16 28 48 / 0.62);
+  --glow: rgb(60 125 255 / 0.2);
+  --positive: #3ecf8e;
+  --negative: #f47a74;
+  --caution: #e6b450;
+  --fact: #5fd4c4;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --chart-grid: rgb(160 185 225 / 0.1);
+  --chart-axis: #93a4bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink-strong);
+  --color-hairline: var(--hairline);
+  --color-glass: var(--glass);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-caution: var(--caution);
+  --color-fact: var(--fact);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv05";
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+}
+
+@utility nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Frosted surface used for the navigation bar and hero preview. */
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--hairline);
+}
+
+@utility panel {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+}
+
+/* Fine ledger grid behind the hero. */
+@utility ledger {
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 75%);
+}
+
+.recharts-wrapper:focus,
+.recharts-surface:focus,
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--muted) 0%, color-mix(in oklab, var(--muted) 60%, var(--card)) 50%, var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Print: the report prints as a clean document on white. */
+@media print {
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #0b1730;
+    --card: #ffffff;
+    --card-foreground: #0b1730;
+    --muted: #f1f3f7;
+    --muted-foreground: #45526a;
+    --border: #cfd6e2;
+    --hairline: #cfd6e2;
+    --ink-strong: #000000;
+    --primary: #1f5ae0;
+    --accent: #eef3ff;
+    --accent-foreground: #123a9c;
+    --positive: #0b7a3b;
+    --negative: #c8312b;
+    --caution: #9a6200;
+    --fact: #0f6b62;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --chart-grid: rgb(11 23 48 / 0.1);
+    --chart-axis: #45526a;
+  }
+  [data-print="hide"] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  main {
+    padding: 0 !important;
+  }
+  section,
+  .panel {
+    break-inside: avoid;
+  }
+  a[href^="http"]::after {
+    content: "";
+  }
+  @page {
+    margin: 16mm 14mm;
+  }
+}
