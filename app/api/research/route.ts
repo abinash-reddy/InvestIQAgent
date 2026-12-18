@@ -26,12 +26,22 @@ export async function POST(request: Request) {
           open = false;
         }
       };
+      // Keep the streaming response alive across proxies during long AI stages.
+      const heartbeat = setInterval(() => {
+        if (!open) return;
+        try {
+          controller.enqueue(encoder.encode("\n"));
+        } catch {
+          open = false;
+        }
+      }, 10_000);
       try {
         await runResearch(body.data, emit, request.signal);
       } catch (err) {
         console.error("[research] workflow failed", err);
         emit({ type: "error", code: "internal", message: "The research workflow failed unexpectedly. No report was produced. Try again." });
       } finally {
+        clearInterval(heartbeat);
         open = false;
         try {
           controller.close();

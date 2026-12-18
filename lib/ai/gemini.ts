@@ -118,17 +118,18 @@ interface CallOptions {
 async function callWithRetry(contents: string | Content[], config: GenerateContentConfig, opts: CallOptions): Promise<GenerateContentResponse> {
   const ai = getClient();
   const model = resolveModel(opts.model);
-  const maxAttempts = opts.maxAttempts ?? 3;
+  const maxAttempts = opts.maxAttempts ?? 2;
   let last: GeminiError | null = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     if (opts.signal?.aborted) throw new GeminiError("timeout", "The request was cancelled.");
-    const timeout = AbortSignal.timeout(opts.timeoutMs ?? 120_000);
+    const timeoutMs = opts.timeoutMs ?? 45_000;
+    const timeout = AbortSignal.timeout(timeoutMs);
     const abortSignal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout;
     try {
       const res = await ai.models.generateContent({
         model,
         contents,
-        config: { ...config, systemInstruction: opts.system, temperature: opts.temperature ?? 0.2, abortSignal, httpOptions: { timeout: opts.timeoutMs ?? 120_000 } },
+        config: { ...config, systemInstruction: opts.system, temperature: opts.temperature ?? 0.2, abortSignal, httpOptions: { timeout: timeoutMs } },
       });
       const block = res.promptFeedback?.blockReason;
       if (block) throw new GeminiError("blocked", `Gemini declined to answer this request (${block}).`);
